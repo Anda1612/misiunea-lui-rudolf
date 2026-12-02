@@ -1,0 +1,6 @@
+livrare/
+.publicare-github/
+__pycache__/
+*.pyc
+audio/voice-ro/*.part
+/tools/DEZVOLTARE.md
