@@ -1,0 +1,295 @@
+{
+  "language": "ro-RO",
+  "voice": "ro-RO-EmilNeural",
+  "rate": "-8%",
+  "clips": [
+    {
+      "text": "Bună! Eu sunt Rudolf! Vântul a împrăștiat darurile. Mă ajuți să salvăm Crăciunul? Atinge săgeata galbenă!",
+      "file": "audio/voice-ro/8031a4cf52640679.mp3"
+    },
+    {
+      "text": "Găsim daruri, potrivim culori și aprindem lumini! Câștigi globuri și o stea. Eu te ajut! Atinge săgeata galbenă.",
+      "file": "audio/voice-ro/fbf74888118729b1.mp3"
+    },
+    {
+      "text": "Acesta este bradul, cu ramuri verzi. Spune și tu: brad! Atinge săgeata galbenă.",
+      "file": "audio/voice-ro/61bd8f96e6fa0d7e.mp3"
+    },
+    {
+      "text": "Acesta este globul. Este rotund! Spune și tu: glob! Atinge săgeata galbenă.",
+      "file": "audio/voice-ro/19c5fbab353db3d1.mp3"
+    },
+    {
+      "text": "Acesta este cadoul, cu fundiță! Spune și tu: cadou! Atinge săgeata galbenă.",
+      "file": "audio/voice-ro/c3a7c45576534e7c.mp3"
+    },
+    {
+      "text": "Roșu, ca nasul meu! Spune și tu: roșu! Atinge săgeata galbenă.",
+      "file": "audio/voice-ro/dfcd08f7bbf0ad9f.mp3"
+    },
+    {
+      "text": "Albastru, ca cerul senin! Spune și tu: albastru! Atinge săgeata galbenă.",
+      "file": "audio/voice-ro/825ec7d767e9e865.mp3"
+    },
+    {
+      "text": "Verde, ca bradul nostru! Spune și tu: verde! Atinge săgeata galbenă.",
+      "file": "audio/voice-ro/94ff7963674054c6.mp3"
+    },
+    {
+      "text": "Galben, ca o steluță! Spune și tu: galben! Atinge săgeata galbenă și ne jucăm!",
+      "file": "audio/voice-ro/d9453b47a37ac8f6.mp3"
+    },
+    {
+      "text": "Unde este bradul? Atinge bradul!",
+      "file": "audio/voice-ro/1a3204a8c1ba6079.mp3"
+    },
+    {
+      "text": "Nu acesta. Mai încercăm! Eu te ajut.",
+      "file": "audio/voice-ro/9beb8ccfa8ce2548.mp3"
+    },
+    {
+      "text": "Mai încercăm! Unde este bradul? Atinge bradul! Privește lumina galbenă.",
+      "file": "audio/voice-ro/8759a4987e03b281.mp3"
+    },
+    {
+      "text": "Uite! Atinge imaginea cu marginea aurie. Hai, împreună!",
+      "file": "audio/voice-ro/360fd38ea7a18e0e.mp3"
+    },
+    {
+      "text": "Bravo! Ai găsit bradul!",
+      "file": "audio/voice-ro/0ea972cd9aa42462.mp3"
+    },
+    {
+      "text": "Unde este globul? Atinge globul rotund!",
+      "file": "audio/voice-ro/f263bf762b9aff40.mp3"
+    },
+    {
+      "text": "Mai încercăm! Unde este globul? Atinge globul rotund! Privește lumina galbenă.",
+      "file": "audio/voice-ro/b50d110d591aa2f9.mp3"
+    },
+    {
+      "text": "Bravo! Ai găsit globul!",
+      "file": "audio/voice-ro/c77e4aa61c0898c1.mp3"
+    },
+    {
+      "text": "Unde este cadoul? Atinge cutia cu fundiță!",
+      "file": "audio/voice-ro/37195562b5a63844.mp3"
+    },
+    {
+      "text": "Mai încercăm! Unde este cadoul? Atinge cutia cu fundiță! Privește lumina galbenă.",
+      "file": "audio/voice-ro/85473f6c66f0536a.mp3"
+    },
+    {
+      "text": "Bravo! Ai găsit cadoul!",
+      "file": "audio/voice-ro/ab5380439784c6ee.mp3"
+    },
+    {
+      "text": "Minunat! Primești un glob roșu! Îl vezi sus? Atinge săgeata galbenă și continuăm!",
+      "file": "audio/voice-ro/d8deefc7233be793.mp3"
+    },
+    {
+      "text": "Caută culoarea roșu. Atinge jucăria!",
+      "file": "audio/voice-ro/87a079947c80ef59.mp3"
+    },
+    {
+      "text": "Mai încercăm! Caută culoarea roșu. Atinge jucăria! Privește lumina galbenă.",
+      "file": "audio/voice-ro/761a8ce177335e94.mp3"
+    },
+    {
+      "text": "Da! Pe raftul roșu!",
+      "file": "audio/voice-ro/add9a3fc92e5632c.mp3"
+    },
+    {
+      "text": "Caută culoarea albastru. Atinge jucăria!",
+      "file": "audio/voice-ro/6c27968265e71668.mp3"
+    },
+    {
+      "text": "Mai încercăm! Caută culoarea albastru. Atinge jucăria! Privește lumina galbenă.",
+      "file": "audio/voice-ro/5c5906fd19b70f6e.mp3"
+    },
+    {
+      "text": "Da! Pe raftul albastru!",
+      "file": "audio/voice-ro/480e8e193d809955.mp3"
+    },
+    {
+      "text": "Caută culoarea verde. Atinge jucăria!",
+      "file": "audio/voice-ro/47c8dc10f04e82f6.mp3"
+    },
+    {
+      "text": "Mai încercăm! Caută culoarea verde. Atinge jucăria! Privește lumina galbenă.",
+      "file": "audio/voice-ro/7146051d2a9e313d.mp3"
+    },
+    {
+      "text": "Da! Pe raftul verde!",
+      "file": "audio/voice-ro/9b052739c14536a8.mp3"
+    },
+    {
+      "text": "Caută culoarea galben. Atinge jucăria!",
+      "file": "audio/voice-ro/2e5d99ef1b18d301.mp3"
+    },
+    {
+      "text": "Da! Pe raftul galben!",
+      "file": "audio/voice-ro/9887411f637bc59e.mp3"
+    },
+    {
+      "text": "Mai încercăm! Caută culoarea galben. Atinge jucăria! Privește lumina galbenă.",
+      "file": "audio/voice-ro/bd65cf8d86c4c6b7.mp3"
+    },
+    {
+      "text": "Minunat! Primești un glob albastru! Îl vezi sus? Atinge săgeata galbenă și continuăm!",
+      "file": "audio/voice-ro/1d4de9ab278920f7.mp3"
+    },
+    {
+      "text": "Ce se ascunde în cadouri? Atinge cadourile și deschide-le!",
+      "file": "audio/voice-ro/e0b87fa4805ca11d.mp3"
+    },
+    {
+      "text": "O surpriză! Este rățușca! Mai deschide un cadou!",
+      "file": "audio/voice-ro/4cc9b8648b55d74c.mp3"
+    },
+    {
+      "text": "O surpriză! Este ursulețul! Mai deschide un cadou!",
+      "file": "audio/voice-ro/08cd717d82efd446.mp3"
+    },
+    {
+      "text": "Am deschis toate cadourile! Acum atinge ursulețul!",
+      "file": "audio/voice-ro/42c3413ec7462326.mp3"
+    },
+    {
+      "text": "Mai încercăm! Acum caută ursulețul. Atinge jucăria! Privește lumina galbenă.",
+      "file": "audio/voice-ro/32a0ebfa1fe3108e.mp3"
+    },
+    {
+      "text": "Acum caută ursulețul. Atinge jucăria!",
+      "file": "audio/voice-ro/d02a0dd387d17aa0.mp3"
+    },
+    {
+      "text": "Da! Acesta este ursulețul! Ce bine te-ai descurcat!",
+      "file": "audio/voice-ro/ff988d33f6fcf936.mp3"
+    },
+    {
+      "text": "O surpriză! Este trenulețul! Mai deschide un cadou!",
+      "file": "audio/voice-ro/33ca4348eb1b752c.mp3"
+    },
+    {
+      "text": "O surpriză! Este mingea! Mai deschide un cadou!",
+      "file": "audio/voice-ro/7e665bfa45f4f14a.mp3"
+    },
+    {
+      "text": "Am deschis toate cadourile! Acum atinge trenulețul!",
+      "file": "audio/voice-ro/da90dab562a684bd.mp3"
+    },
+    {
+      "text": "Mai încercăm! Acum caută trenulețul. Atinge jucăria! Privește lumina galbenă.",
+      "file": "audio/voice-ro/6803b2607a3f8c7a.mp3"
+    },
+    {
+      "text": "Acum caută trenulețul. Atinge jucăria!",
+      "file": "audio/voice-ro/58717493b166a199.mp3"
+    },
+    {
+      "text": "Da! Acesta este trenulețul! Ce bine te-ai descurcat!",
+      "file": "audio/voice-ro/320828185caf9659.mp3"
+    },
+    {
+      "text": "Minunat! Primești un glob verde! Îl vezi sus? Atinge săgeata galbenă și continuăm!",
+      "file": "audio/voice-ro/e195281f7b4f6953.mp3"
+    },
+    {
+      "text": "Privește! Îți arăt eu mai întâi. Culorile se repetă.",
+      "file": "audio/voice-ro/6c36f9f0684bdc98.mp3"
+    },
+    {
+      "text": "Roșu.",
+      "file": "audio/voice-ro/d774181ddc8cc01b.mp3"
+    },
+    {
+      "text": "Albastru.",
+      "file": "audio/voice-ro/5104f04e236a95b6.mp3"
+    },
+    {
+      "text": "Urmează roșu!",
+      "file": "audio/voice-ro/218b546b8e642dae.mp3"
+    },
+    {
+      "text": "Roșu, albastru, și iar roșu! Acum încearcă și tu! Atinge săgeata galbenă.",
+      "file": "audio/voice-ro/53165839be5b79fa.mp3"
+    },
+    {
+      "text": "Privește șirul: roșu, albastru, roșu, albastru. Ce culoare urmează? Atinge cercul potrivit!",
+      "file": "audio/voice-ro/835402773c0fb86e.mp3"
+    },
+    {
+      "text": "Mai încercăm! Privește șirul: roșu, albastru, roșu, albastru. Ce culoare urmează? Atinge cercul potrivit! Privește lumina galbenă.",
+      "file": "audio/voice-ro/fcc58c0b877624e8.mp3"
+    },
+    {
+      "text": "Așa este! Urmează roșu! Ai continuat șirul!",
+      "file": "audio/voice-ro/a417447b8c19a2da.mp3"
+    },
+    {
+      "text": "Privește șirul: verde, galben, verde, galben. Ce culoare urmează? Atinge cercul potrivit!",
+      "file": "audio/voice-ro/c6e67cb225f005ba.mp3"
+    },
+    {
+      "text": "Mai încercăm! Privește șirul: verde, galben, verde, galben. Ce culoare urmează? Atinge cercul potrivit! Privește lumina galbenă.",
+      "file": "audio/voice-ro/fd27359a63fd4597.mp3"
+    },
+    {
+      "text": "Așa este! Urmează verde! Ai continuat șirul!",
+      "file": "audio/voice-ro/12246e66b2228802.mp3"
+    },
+    {
+      "text": "Privește șirul: albastru, galben, albastru, galben. Ce culoare urmează? Atinge cercul potrivit!",
+      "file": "audio/voice-ro/34206252cc3d3f10.mp3"
+    },
+    {
+      "text": "Mai încercăm! Privește șirul: albastru, galben, albastru, galben. Ce culoare urmează? Atinge cercul potrivit! Privește lumina galbenă.",
+      "file": "audio/voice-ro/c92614a5f752b3a3.mp3"
+    },
+    {
+      "text": "Așa este! Urmează albastru! Ai continuat șirul!",
+      "file": "audio/voice-ro/fe9df9f737ce9f90.mp3"
+    },
+    {
+      "text": "Minunat! Primești un glob galben! Îl vezi sus? Atinge săgeata galbenă și continuăm!",
+      "file": "audio/voice-ro/137813f9204d41f6.mp3"
+    },
+    {
+      "text": "Caută o stea pe căsuțe. Atinge căsuțele cu stea!",
+      "file": "audio/voice-ro/0f7d8289c691343b.mp3"
+    },
+    {
+      "text": "Mai încercăm! Caută o stea pe căsuțe. Atinge căsuțele cu stea! Privește lumina galbenă.",
+      "file": "audio/voice-ro/a4ba3cc61ff1b7ac.mp3"
+    },
+    {
+      "text": "O căsuță luminată! Mai găsește două căsuțe cu stele!",
+      "file": "audio/voice-ro/cf8451af47ea4ee9.mp3"
+    },
+    {
+      "text": "Două căsuțe luminate! Mai caută o steluță!",
+      "file": "audio/voice-ro/50b1f4eda1d762f9.mp3"
+    },
+    {
+      "text": "Trei căsuțe luminate! Ai adus lumină în tot satul!",
+      "file": "audio/voice-ro/a8540855ef026e3e.mp3"
+    },
+    {
+      "text": "Minunat! Primești o stea aurie! O vezi sus? Atinge săgeata galbenă și pornim sania!",
+      "file": "audio/voice-ro/df058631932b656e.mp3"
+    },
+    {
+      "text": "Ura! Ai câștigat! Ai salvat Crăciunul! Primești medalia: Ajutorul lui Moș Crăciun! Bravo, mic ajutor! Acum dansăm împreună!",
+      "file": "audio/voice-ro/c31f39487c8620b5.mp3"
+    },
+    {
+      "text": "Bună! Eu sunt Rudolf. Atinge butonul verde și ne jucăm!",
+      "file": "audio/voice-ro/728be971d6c1aa1e.mp3"
+    },
+    {
+      "text": "Bună! Eu sunt Rudolf. Ce bine că ești aici! Ne jucăm împreună? Bravo, mic ajutor!",
+      "file": "audio/voice-ro/29d6a670754f9be9.mp3"
+    }
+  ]
+}

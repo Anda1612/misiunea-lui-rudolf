@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102e40">
+  <meta name="description" content="O aventură de Crăciun cu Rudolf: culori, jucării și mici descoperiri pentru copii de 3 ani.">
+  <title>Misiunea lui Rudolf – Salvează Crăciunul!</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="assets/art.js"></script>
+  <script defer src="audio/manifest.js"></script>
+  <script defer src="audio.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Misiunea lui Rudolf, pagina de început">
+        <span class="brand-icon" id="brand-icon" aria-hidden="true"></span>
+        <span>Misiunea lui <strong>Rudolf</strong><small>SALVEAZĂ CRĂCIUNUL!</small></span>
+      </a>
+      <div class="reward-area"><span class="reward-label">COMORILE TALE</span><div id="rewards" class="rewards" aria-label="Recompensele tale"></div></div>
+      <button id="sound-toggle" class="icon-button sound-toggle" aria-label="Oprește sunetul" aria-pressed="false" title="Sunet pornit"></button>
+    </header>
+    <main id="main" tabindex="-1"></main>
+    <details class="adult-settings" id="voice-settings">
+      <summary>Vocea lui Rudolf · pentru adult</summary>
+      <div class="voice-settings-grid">
+        <label>Voce română<select id="voice-choice" aria-describedby="voice-help"><option value="">Alegere automată</option></select></label>
+        <label>Ritm<select id="voice-rate"><option value="0.86">Mai lent</option><option value="0.94" selected>Calm și natural</option><option value="1.02">Mai vioi</option></select></label>
+        <button id="voice-preview" class="voice-preview" type="button">Ascultă o probă</button>
+      </div>
+      <p id="voice-help">Vocile se încarcă din browser. O înregistrare locală are prioritate.</p>
+    </details>
+    <footer class="footer"><span class="footer-spark" aria-hidden="true">✦</span> O aventură mică. O bucurie mare. <span class="footer-dot">·</span><span>3+ ani <span class="footer-dot">·</span> aproximativ 5–7 minute, în ritmul tău</span></footer>
+  </div>
+  <div id="particles" class="particles" aria-hidden="true"></div>
+  <div id="audio-status" class="audio-status" role="status" hidden></div>
+  <noscript><div class="noscript">Activează JavaScript în browser pentru a te juca alături de Rudolf.</div></noscript>
+</body>
+</html>
