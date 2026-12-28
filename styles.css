@@ -97,6 +97,10 @@
 .adult-settings>p{padding:0 18px 17px;line-height:1.7;color:#9fbdb9}
 .recorded-voice .voice-settings-grid{grid-template-columns:1fr}.recorded-voice .voice-preview{justify-self:start}
 .voice-settings-grid [hidden]{display:none!important}
+.is-listening .task-feedback[data-status=ready] .feedback-label{font-size:0}
+.is-listening .task-feedback[data-status=ready] .feedback-label:after{content:"Ascultă-l pe Rudolf";font-size:14px}
+.is-listening .object-button:disabled,.is-listening .house-button:disabled{cursor:wait;filter:saturate(.75)}
+.audio-needs-retry .game-toolbar [data-action=repeat]{box-shadow:0 0 0 5px #f4c86480}
 .next-button:disabled{opacity:.42;animation:none;box-shadow:none}.next-button:disabled:after{content:"";width:8px;height:8px;border-radius:50%;background:#60877c;position:absolute;bottom:8px;left:calc(50% - 4px)}
 @keyframes tapInvite{0%,55%,100%{transform:translateY(0) rotate(-17deg)}70%{transform:translateY(-6px) rotate(-10deg)}}
 @keyframes arrowInvite{0%,65%,100%{transform:translateX(0)}77%{transform:translateX(5px)}}

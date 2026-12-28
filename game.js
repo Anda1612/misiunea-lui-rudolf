@@ -8,19 +8,19 @@
   const missionNames=['Daruri de Crăciun','Atelierul culorilor','Surprize în cadouri','Șiruri jucăușe','Satul cu steluțe'];
   const missionIcons=['tree','bear','gift','bauble','star'];
   const rewardColors=['red','blue','green','yellow'];
-  const findRounds=[
+  let findRounds=[
     {target:'tree',choices:['gift','tree','snowman'],text:'Unde este bradul? Atinge bradul!'},
     {target:'bauble',choices:['bauble','mitten','tree'],text:'Unde este globul? Atinge globul rotund!'},
     {target:'gift',choices:['snowman','bauble','gift'],text:'Unde este cadoul? Atinge cutia cu fundiță!'}
   ];
-  const toyWaves=[[
+  let toyWaves=[[
     {name:'bear',color:'red'},{name:'ball',color:'blue'},{name:'train',color:'green'},{name:'duck',color:'yellow'}
   ],[
     {name:'ball',color:'green'},{name:'duck',color:'red'},{name:'bear',color:'yellow'},{name:'train',color:'blue'}
   ]];
-  const sortOrder=['red','blue','green','yellow','green','red','yellow','blue'];
-  const giftRounds=[{toys:['duck','bear','ball'],target:'bear'},{toys:['train','ball','duck'],target:'train'}];
-  const patterns=[['red','blue'],['green','yellow'],['blue','yellow']];
+  let sortOrder=['red','blue','green','yellow','green','red','yellow','blue'];
+  let giftRounds=[{toys:['duck','bear','ball'],target:'bear'},{toys:['train','ball','duck'],target:'train'}];
+  let patterns=[['red','blue'],['green','yellow'],['blue','yellow']];
   const learning=[
     {name:'tree',label:'Brad',text:'Acesta este bradul, cu ramuri verzi. Spune și tu: brad! Atinge săgeata galbenă.'},
     {name:'bauble',label:'Glob',text:'Acesta este globul. Este rotund! Spune și tu: glob! Atinge săgeata galbenă.'},
@@ -30,14 +30,34 @@
     {color:'green',label:'Verde',text:'Verde, ca bradul nostru! Spune și tu: verde! Atinge săgeata galbenă.'},
     {color:'yellow',label:'Galben',text:'Galben, ca o steluță! Spune și tu: galben! Atinge săgeata galbenă și ne jucăm!'}
   ];
-  const starHouses=[0,2,4];
+  let starHouses=[0,2,4];
+  const demoPair=['red','blue'];
+  const findTemplates=JSON.parse(JSON.stringify(findRounds));
+  let patternChoices=[],speechRun=0,listening=false,audioFailed=false;
   let state, epoch=0;
+  function randomize(){
+    const c=window.RudolfMissions.create();
+    findRounds=c.findOrder.map((target,i)=>({...findTemplates.find(r=>r.target===target),choices:[target,...c.findChoices[i].filter(v=>v!==target).slice(0,2)]}));
+    // Pozițiile se stabilesc o singură dată pe sesiune.
+    findRounds.forEach((r,i)=>{r.choices.splice(c.findSlots[i],0,r.choices.shift());});
+    ({toyWaves,sortOrder,giftRounds,patterns,patternChoices,starHouses}=c);
+  }
+  function syncControls(){
+    const blocked=listening||audioFailed||state.locked;
+    main.querySelectorAll('button[data-action]').forEach(button=>{
+      const a=button.dataset.action,i=Number(button.dataset.value);
+      let resolved=a==='sort'&&state.sorted.includes(i)||a==='house'&&state.houses.includes(i)||a==='gift'&&state.opened.length<3&&state.opened.includes(i);
+      button.disabled=a==='repeat'?(listening||state.locked):(blocked||resolved);
+    });
+    document.body.classList.toggle('is-listening',listening);
+    document.body.classList.toggle('audio-needs-retry',audioFailed);
+  }
   const timers=new Set();
   const later=(fn,ms)=>{const ticket=epoch;const id=setTimeout(()=>{timers.delete(id);if(ticket===epoch)fn();},ms);timers.add(id);return id;};
   const pause=ms=>new Promise(resolve=>later(resolve,ms));
-  function invalidate(){epoch++;timers.forEach(clearTimeout);timers.clear();audio.stopAll();document.body.classList.remove('is-correct','is-retry');document.querySelectorAll('.flying-toy').forEach(el=>el.remove());}
+  function invalidate(){pendingSuccess=null;speechRun++;listening=false;audioFailed=false;epoch++;timers.forEach(clearTimeout);timers.clear();audio.stopAll();document.body.classList.remove('is-correct','is-retry');document.querySelectorAll('.flying-toy').forEach(el=>el.remove());}
   function reset(){
-    invalidate();
+    invalidate();randomize();
     state={screen:'start',intro:0,learn:0,mission:0,round:0,errors:0,locked:false,rewards:[],sorted:[],shelves:{red:[],blue:[],green:[],yellow:[]},opened:[],houses:[],demo:false,demoIndex:-1,demoReady:false,instruction:''};
     document.getElementById('particles').replaceChildren(); render();
   }
@@ -69,10 +89,15 @@
     }
     return '';
   }
-  function say(text=currentInstruction(),mood='guide'){
-    state.instruction=text;
+  async function say(text=currentInstruction(),mood='guide'){
+    const run=++speechRun,ticket=epoch;
+    state.instruction=text;listening=true;audioFailed=false;syncControls();
     const bubble=document.getElementById('speech-text');if(bubble)bubble.textContent=text;
-    return audio.speak(text,mood);
+    const ok=await audio.speak(text,mood);
+    if(run!==speechRun||ticket!==epoch)return false;
+    listening=false;audioFailed=!ok;syncControls();
+    if(!ok)audio.notice('Sunetul nu a putut fi redat. Verifică sunetul și apasă difuzorul pentru reîncercare.');
+    return ok;
   }
   function announce(){say();}
   function render(){
@@ -89,7 +114,7 @@
       </section><div class="game-help">${A.icon('sound')}Ascultă-l pe Rudolf și atinge imaginile. Nu ne grăbim!</div>`;
     const bubble=document.getElementById('speech-text');if(bubble)bubble.textContent=currentInstruction();
     state.instruction=currentInstruction();
-    if(state.screen==='mission') applyHints();
+    if(state.screen==='mission') applyHints();syncControls();
   }
   function renderStart(){
     main.innerHTML=`<section class="scene start-scene" aria-labelledby="start-title">${background()}<div class="hero-copy"><span class="eyebrow">O poveste în care tu ești eroul</span><h1 id="start-title">Crăciunul are<br>nevoie de <em>tine!</em></h1><p>Hai să aducem magia înapoi!</p><button class="primary-button start-button pictogram-button" data-action="play" aria-label="PLAY — Începe aventura" title="Începe aventura">${A.icon('play')}<span class="tap-guide" aria-hidden="true">${A.icon('tap')}</span></button></div><span class="hero-note">MAGIA ÎNCEPE CU O ATINGERE</span><div class="hero-character">${A.rudolf()}</div><div class="hero-tree">${A.object('tree')}</div><div class="hero-gift">${A.object('gift','red')}</div><div class="hero-gift second">${A.object('gift','blue')}</div><span class="scene-tag">Descoperim împreună, în ritmul tău.</span></section>
@@ -107,7 +132,7 @@
     if(state.mission===1)picture=`<span class="request-color" style="background:${A.colors[sortOrder[state.round]]}"></span>`;
     if(state.mission===2)picture=A.object(state.opened.length<3?'gift':giftRounds[state.round].target);
     if(state.mission===3)picture=A.icon(state.demo?'sound':'tap');
-    if(state.mission===4)picture=A.house(0,false,true);
+    if(state.mission===4)picture=A.object('star','yellow');
     return `<span class="request-picture" aria-hidden="true">${picture}</span>`;
   }
   function boardContent(){
@@ -125,8 +150,8 @@
       }
       case 2:return `<div class="mission-content"><div class="choices gift-choices">${giftRounds[state.round].toys.map((toy,i)=>`<button class="object-button ${state.opened.includes(i)?'open':''}" data-action="gift" data-value="${i}" aria-label="${state.opened.includes(i)?names[toy]:`Deschide cadoul ${i+1}`}" ${state.opened.includes(i)&&state.opened.length<3?'disabled':''}>${A.object(state.opened.includes(i)?toy:'gift',['red','blue','green'][i])}</button>`).join('')}</div>${dots(2,state.round)}</div>${boardBottom(state.opened.length<3?'Atinge fiecare cadou':'Atinge jucăria cerută')}`;
       case 3:{
-        const pair=state.demo?patterns[0]:patterns[state.round];
-        return `<div class="mission-content"><div class="pattern-row" aria-label="${colorNames[pair[0]]}, ${colorNames[pair[1]]}, ${colorNames[pair[0]]}, ${colorNames[pair[1]]}, semn de întrebare">${Array.from({length:5},(_,i)=>`<span class="pattern-item ${i===4&&!(state.demo&&state.demoReady)?'missing':''} ${state.demo&&state.demoIndex===i?'demo-active':''} ${state.demo&&state.demoReady&&i===4?'demo-reveal':''}" style="--pattern:${A.colors[pair[i%2]]}" data-pattern="${i}">${i===4&&!(state.demo&&state.demoReady)?'?':''}</span>`).join('')}</div>${state.demo?`<div class="demo-caption">${state.demoReady?'Roșu, albastru… și iar roșu!':'Privește și ascultă…'}</div><div class="story-content">${state.demoReady?nextButton('demo-next','Încerc și eu!'):'<button class="repeat-button pictogram-button" data-action="demo-replay" aria-label="Privește din nou demonstrația">'+A.icon('sound')+'</button>'}</div>`:`<div class="pattern-choices">${[...pair].reverse().map(color=>`<button class="object-button color-button" data-action="pattern" data-value="${color}" aria-label="Culoarea ${colorNames[color]}"><span class="color-circle" style="background:${A.colors[color]}"></span></button>`).join('')}</div>${dots(3,state.round)}`}</div>${boardBottom(state.demo?'Învățăm împreună':'Atinge cercul care continuă șirul')}`;
+        const pair=state.demo?demoPair:patterns[state.round];
+        return `<div class="mission-content"><div class="pattern-row" aria-label="${colorNames[pair[0]]}, ${colorNames[pair[1]]}, ${colorNames[pair[0]]}, ${colorNames[pair[1]]}, semn de întrebare">${Array.from({length:5},(_,i)=>`<span class="pattern-item ${i===4&&!(state.demo&&state.demoReady)?'missing':''} ${state.demo&&state.demoIndex===i?'demo-active':''} ${state.demo&&state.demoReady&&i===4?'demo-reveal':''}" style="--pattern:${A.colors[pair[i%2]]}" data-pattern="${i}">${i===4&&!(state.demo&&state.demoReady)?'?':''}</span>`).join('')}</div>${state.demo?`<div class="demo-caption">${state.demoReady?'Roșu, albastru… și iar roșu!':'Privește și ascultă…'}</div><div class="story-content">${state.demoReady?nextButton('demo-next','Încerc și eu!'):'<button class="repeat-button pictogram-button" data-action="demo-replay" aria-label="Privește din nou demonstrația">'+A.icon('sound')+'</button>'}</div>`:`<div class="pattern-choices">${patternChoices[state.round].map(color=>`<button class="object-button color-button" data-action="pattern" data-value="${color}" aria-label="Culoarea ${colorNames[color]}"><span class="color-circle" style="background:${A.colors[color]}"></span></button>`).join('')}</div>${dots(3,state.round)}`}</div>${boardBottom(state.demo?'Învățăm împreună':'Atinge cercul care continuă șirul')}`;
       }
       case 4:return `<p class="board-subtitle">O stea sub acoperiș? Acolo aducem lumină!</p><div class="mission-content"><div class="houses">${[0,1,2,3,4].map(i=>`<button class="house-button ${state.houses.includes(i)?'lit':''}" data-action="house" data-value="${i}" aria-label="Căsuța ${i+1}${starHouses.includes(i)?' cu stea':''}${state.houses.includes(i)?', luminată':''}" ${state.houses.includes(i)?'disabled':''}>${A.house(i,state.houses.includes(i),starHouses.includes(i))}</button>`).join('')}</div><div class="house-count" aria-label="${state.houses.length} din 3 căsuțe luminate">${[0,1,2].map((_,i)=>A.object('star','yellow').replace('class="art ',`class="art ${i<state.houses.length?'on ':''}`)).join('')}</div></div>${boardBottom('Atinge cele trei căsuțe cu stele')}`;
     }
@@ -149,6 +174,7 @@
   function beginMission(index){
     invalidate();state.screen='mission';state.mission=index;state.round=0;state.errors=0;state.locked=false;state.sorted=[];state.opened=[];state.houses=[];
     state.demo=index===3;state.demoReady=false;state.demoIndex=-1;
+    audio.preload(index===0?findRounds.map(r=>r.text):index===3?patterns.map(p=>`Privește șirul: ${colorNames[p[0]]}, ${colorNames[p[1]]}, ${colorNames[p[0]]}, ${colorNames[p[1]]}. Ce culoare urmează? Atinge cercul potrivit!`):[currentInstruction()]);
     render();if(state.demo)runDemo();else announce();
   }
   function next(){
@@ -187,10 +213,12 @@
     state.locked=true;state.errors=0;const ticket=epoch;
     button?.classList.remove('hint','answer');button?.classList.add('correct');
     showResponse(button,'correct');
-    audio.chime();await Promise.all([say(text,'happy'),pause(minDelay)]);
+    audio.chime();const [ok]=await Promise.all([say(text,'happy'),pause(minDelay)]);
     if(ticket!==epoch)return;
+    if(!ok){state.locked=false;pendingSuccess=callback;syncControls();return;}
     callback();
   }
+  let pendingSuccess=null;
   function advanceRound(total){
     state.errors=0;state.locked=false;
     if(state.round+1>=total)return completeMission();
@@ -240,12 +268,12 @@
   }
   async function runDemo(){
     invalidate();state.demoReady=false;state.demoIndex=-1;render();const ticket=epoch;
-    await say('Privește! Îți arăt eu mai întâi. Culorile se repetă.');if(ticket!==epoch)return;
+    if(!await say('Privește! Îți arăt eu mai întâi. Culorile se repetă.'))return;if(ticket!==epoch)return;
     for(let i=0;i<5;i++){
       if(ticket!==epoch)return;
       state.demoIndex=i;if(i===4)state.demoReady=true;
       render();
-      await Promise.all([say(i===4?'Urmează roșu!':`${capitalize(colorNames[patterns[0][i%2]])}.`),pause(850)]);
+      const [ok]=await Promise.all([say(i===4?'Urmează roșu!':`${capitalize(colorNames[demoPair[i%2]])}.`),pause(850)]);if(!ok)return;
     }
     if(ticket!==epoch)return;state.demoIndex=-1;state.demoReady=true;render();say('Roșu, albastru, și iar roșu! Acum încearcă și tu! Atinge săgeata galbenă.');
   }
@@ -280,16 +308,19 @@
   let finalRun=0;
   async function playFinal(){
     const ticket=epoch,run=++finalRun;
-    await say(currentInstruction(),'happy');
-    if(ticket===epoch&&run===finalRun&&state.screen==='final'&&audio.enabled&&!document.hidden)audio.victory();
+    const ok=await say(currentInstruction(),'happy');
+    if(ok&&ticket===epoch&&run===finalRun&&state.screen==='final'&&audio.enabled&&!document.hidden)audio.victory();
   }
   main.addEventListener('click',event=>{
     const button=event.target.closest('button[data-action]');if(!button||button.disabled)return;
-    audio.unlock();const action=button.dataset.action,value=button.dataset.value;
+    const action=button.dataset.action,value=button.dataset.value;
+    if(listening||state.locked||(audioFailed&&action!=='repeat'))return;
+    audio.unlock();
     if(action==='repeat'){
       if(state.screen==='mission'&&state.mission===3&&state.demo)return runDemo();
       if(state.screen==='final')return playFinal();
       if(button.classList.contains('learning-object')){button.classList.remove('learning-bounce');void button.offsetWidth;button.classList.add('learning-bounce');}
+      if(pendingSuccess){const callback=pendingSuccess;return say(state.instruction,'happy').then(ok=>{if(ok){pendingSuccess=null;callback();}});}
       return say();
     }
     if(action==='music'){
@@ -312,14 +343,13 @@
     if(action==='house')handleHouse(button,Number(value));
   });
   document.getElementById('sound-toggle').addEventListener('click',()=>{
-    finalRun++;
-    audio.setEnabled(!audio.enabled);renderRewards();
-    if(audio.enabled){if(state.screen==='final')playFinal();else say();}
+    audio.enabled=!audio.enabled;
+    if(audio.player)audio.player.muted=!audio.enabled;
+    renderRewards();
   });
   audio.onSpeaking=speaking=>{
     document.body.classList.toggle('is-speaking',speaking);
-    // Nu întrerupem cuvintele de la final când copilul apasă repede săgeata.
-    for(const action of ['next','demo-next'])main.querySelectorAll(`[data-action="${action}"]`).forEach(button=>button.disabled=speaking);
+
   };
   audio.onMusicPlaying=playing=>{
     document.body.classList.toggle('music-playing',playing);

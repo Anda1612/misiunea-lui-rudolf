@@ -30,6 +30,13 @@
     }
     setVoice(uri) { this.preferredVoice=uri; this.collectVoices(); this.saveSettings(); }
     setRate(value) { this.rate=this.safeRate(value); this.saveSettings(); }
+    preload(texts) {
+      this.prepared??=new Map();
+      for(const text of texts){
+        const src=window.RUDOLF_AUDIO?.[text];if(!src||this.prepared.has(src))continue;
+        const audio=new Audio(src);audio.preload='auto';audio.load?.();this.prepared.set(src,audio);
+      }
+    }
     unlock() {
       try {
         // Același element audio păstrează activarea prin atingere și pe tabletă.
@@ -57,7 +64,7 @@
     setEnabled(enabled) { this.enabled=enabled; if(!enabled)this.stopAll(); else this.unlock(); }
     speak(text,mood='guide') {
       this.stop();
-      if(!this.enabled)return Promise.resolve(false);
+
       const id=this.serial;
       return new Promise(resolve=>{
         let media=null,watchdog=null,tail=null,utterance=null,done=false,fallingBack=false;
@@ -80,7 +87,7 @@
           this.collectVoices();
           if(!this.voice){this.notice('Vocea română de rezervă nu este disponibilă. Verifică dacă folderul audio a fost păstrat lângă index.html.');return finish(false);}
           utterance=new SpeechSynthesisUtterance(text.normalize('NFC'));
-          utterance.lang='ro-RO';utterance.voice=this.voice;utterance.rate=this.rate;utterance.pitch=1;utterance.volume=.9;
+          utterance.lang='ro-RO';utterance.voice=this.voice;utterance.rate=this.rate;utterance.pitch=1;utterance.volume=this.enabled ? .9 : 0;
           // Păstrăm întreaga replică. Motorul își calculează singur intonația frazelor.
           utterance.onend=()=>{clearTimeout(watchdog);tail=setTimeout(()=>finish(true),200);};
           utterance.onerror=e=>{
@@ -92,7 +99,7 @@
         };
         const source=window.RUDOLF_AUDIO?.[text];
         if(source) {
-          media=this.player||(this.player=new Audio());media.src=source;media.volume=.9;media.preload='auto';
+          media=this.player||(this.player=new Audio());media.src=source;media.volume=.9;media.preload='auto';media.muted=!this.enabled;
           try{media.currentTime=0;}catch(_) { }
           media.onended=()=>{clearTimeout(watchdog);const status=document.getElementById('audio-status');if(status)status.hidden=true;tail=setTimeout(()=>finish(true),200);};
           const fallback=()=>{
