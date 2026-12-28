@@ -121,7 +121,7 @@ async function audioTests(){
 }
 function staticTests(){
   const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
-  for(const [,file]of html.matchAll(/(?:src|href)="([^"#]+)"/g))assert.ok(fs.existsSync(path.join(root,file)),`Fișier local: ${file}`);
+  for(const [,file]of html.matchAll(/(?:src|href)="([^"#]+)"/g))assert.ok(fs.existsSync(path.join(root,file.split('?')[0])),`Fișier local: ${file}`);
   for(const file of ['index.html','styles.css','game.js','audio.js','assets/art.js']){
     const source=fs.readFileSync(path.join(root,file),'utf8');assert.equal(/https?:\/\//.test(source.replaceAll('http://www.w3.org/2000/svg','')),false,`Fără resurse externe: ${file}`);
   }
